@@ -42,6 +42,7 @@
               {{ woodpecker_ci_agent_container_network }}
           register: woodpecker_ci_agent_network_deletion_result
           changed_when: woodpecker_ci_agent_container_network in woodpecker_ci_agent_network_deletion_result.stdout
+          failed_when: woodpecker_ci_agent_network_deletion_result.rc != 0 and 'not found' not in woodpecker_ci_agent_network_deletion_result.stderr
 
     - name: Ensure Woodpecker CI agent path does not exist
       ansible.builtin.file:
