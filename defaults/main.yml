@@ -25,6 +25,14 @@ woodpecker_ci_agent_container_image_registry_prefix: "{{ woodpecker_ci_agent_con
 woodpecker_ci_agent_container_image_registry_prefix_upstream: "{{ woodpecker_ci_agent_container_image_registry_prefix_upstream_default }}"
 woodpecker_ci_agent_container_image_registry_prefix_upstream_default: docker.io/
 
+woodpecker_ci_agent_container_image_self_build: false
+woodpecker_ci_agent_container_image_self_build_name: "woodpeckerci/woodpecker-agent:{{ woodpecker_ci_agent_container_image_self_build_repo_version }}"
+woodpecker_ci_agent_container_image_self_build_repo: "https://github.com/woodpecker-ci/woodpecker.git"
+woodpecker_ci_agent_container_image_self_build_repo_version: "{{ woodpecker_ci_agent_version if woodpecker_ci_agent_version != 'latest' else 'main' }}"
+woodpecker_ci_agent_container_image_self_build_src_files_path: "{{ woodpecker_ci_agent_base_path }}/docker-src"
+woodpecker_ci_agent_container_image_self_build_dockerfile: docker/Dockerfile.agent.multiarch
+woodpecker_ci_agent_container_image_self_build_environment_buildplatform: linux/amd64
+
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 woodpecker_ci_agent_container_network: "{{ woodpecker_ci_agent_identifier }}"
 
