@@ -43,13 +43,17 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
 Tests a standard Woodpecker CI agent installation.
 
 An agent on its own is not a service — it dials a Woodpecker CI server over gRPC and gives up when it cannot reach one, which under `Restart=always` yields a systemd unit that merely keeps flapping back into `active`. The scenario therefore stands up a Woodpecker CI server of the same version as a helper container on the agent's own container network, lets the role's agent register with it using a shared secret, and then checks the server's own record of that agent: the name it reports, the secret it authenticated with, the workflow capacity it advertises, the backend it detected through the Docker socket this role mounts, and how recently the server last heard from it.
+
+### `default-stale-container`
+
+Tests that Woodpecker CI agent is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
